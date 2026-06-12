@@ -53,7 +53,7 @@ function showEvent(i) {
     if (!c) return;
     const chip = document.createElement('button');
     chip.className = `person-chip ${c.side}`;
-    chip.textContent = `${c.emoji} ${c.name}`;
+    chip.innerHTML = `<img class="chip-face" src="${c.img}" alt="" onerror="this.remove()"><span>${c.name}</span>`;
     chip.addEventListener('click', () => openCharModal(pid));
     peopleBox.appendChild(chip);
   });
@@ -94,11 +94,16 @@ function stopPlay() {
 function charDetailHTML(c) {
   return `
     <div class="char-detail">
-      <div class="char-emoji-big">${c.emoji}</div>
-      <h3>${c.name}</h3>
+      <div class="char-portrait-wrap">
+        <img class="char-portrait" src="${c.img}" alt="${c.name}の肖像"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+        <div class="char-emoji-big" style="display:none">${c.emoji}</div>
+      </div>
+      <h3>${c.emoji} ${c.name}</h3>
       <div class="char-yomi">${c.yomi}（${c.years}）</div>
       <span class="char-tag ${c.side}">${c.sideLabel}</span>
       <p>${c.desc}</p>
+      <div class="char-credit">肖像画像: Wikipedia より</div>
     </div>`;
 }
 
@@ -116,8 +121,12 @@ function openCharsList() {
     const card = document.createElement('div');
     card.className = `char-card ${c.side}`;
     card.innerHTML = `
-      <span class="char-emoji">${c.emoji}</span>
-      <div class="char-name">${c.name}</div>
+      <div class="card-portrait-wrap">
+        <img class="card-portrait" src="${c.img}" alt="${c.name}の肖像" loading="lazy"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div class="card-emoji-fallback" style="display:none">${c.emoji}</div>
+      </div>
+      <div class="char-name">${c.emoji} ${c.name}</div>
       <div class="char-side">${c.sideLabel}・${c.yomi}</div>`;
     card.addEventListener('click', () => {
       $('#chars-modal').classList.add('hidden');

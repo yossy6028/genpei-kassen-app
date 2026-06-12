@@ -3,6 +3,7 @@
 
 const CHARACTERS = {
   'mochihito': {
+    img: 'assets/portraits/mochihito.jpg',
     name: '以仁王',
     yomi: 'もちひとおう',
     emoji: '📜',
@@ -12,6 +13,7 @@ const CHARACTERS = {
     desc: '後白河法皇の子。平氏が思いのままに政治を動かすことに怒り、1180年に「平氏をたおせ！」という命令（令旨・りょうじ）を全国の源氏に出した。この命令が源平合戦の始まりの合図になった。',
   },
   'yorimasa': {
+    img: 'assets/portraits/yorimasa.jpg',
     name: '源頼政',
     yomi: 'みなもとのよりまさ',
     emoji: '🏹',
@@ -21,6 +23,7 @@ const CHARACTERS = {
     desc: '和歌の名人としても有名な老武士。以仁王とともに平氏打倒のため最初に立ち上がったが、宇治の戦いで敗れて自害した。その勇気が全国の源氏に火をつけた。',
   },
   'yoritomo': {
+    img: 'assets/portraits/yoritomo.jpg',
     name: '源頼朝',
     yomi: 'みなもとのよりとも',
     emoji: '🎌',
@@ -30,6 +33,7 @@ const CHARACTERS = {
     desc: '源氏の棟梁（とうりょう＝リーダー）。子どものころ平治の乱で父を失い、伊豆に流されていた。1180年に挙兵し、鎌倉を拠点に力をつけ、1185年に平氏をほろぼした。1192年には征夷大将軍となり、鎌倉幕府を開いた。武士が政治を行う時代を作った人物。',
   },
   'yoshitsune': {
+    img: 'assets/portraits/yoshitsune.jpg',
     name: '源義経',
     yomi: 'みなもとのよしつね',
     emoji: '⚔️',
@@ -39,6 +43,7 @@ const CHARACTERS = {
     desc: '頼朝の弟で、源平合戦いちばんの戦の天才。一ノ谷では崖をかけ下りる「逆落とし」、屋島では奇襲、壇ノ浦では平氏を全滅させる大活躍をした。しかし戦いのあと兄の頼朝と仲が悪くなり、東北の平泉でなくなった。「牛若丸」の名前でも有名。',
   },
   'yoshinaka': {
+    img: 'assets/portraits/yoshinaka.jpg',
     name: '木曽義仲',
     yomi: 'きそよしなか',
     emoji: '🐂',
@@ -48,6 +53,7 @@ const CHARACTERS = {
     desc: '頼朝のいとこで、信濃国（長野県）の木曽で育った猛将。倶利伽羅峠の戦いでは、牛の角にたいまつをつけて突撃させる「火牛の計」で平氏の大軍を打ち破ったと伝えられる。最初に京都へ入ったが、都で評判を落とし、頼朝が送った義経たちにたおされた。',
   },
   'yoichi': {
+    img: 'assets/portraits/yoichi.jpg',
     name: '那須与一',
     yomi: 'なすのよいち',
     emoji: '🎯',
@@ -57,6 +63,7 @@ const CHARACTERS = {
     desc: '弓の名人。屋島の戦いで、平氏の船にかかげられた扇の的を、ゆれる馬の上から一本の矢でみごとに射ぬいた。このシーンは『平家物語』でいちばん有名な場面のひとつ。',
   },
   'benkei': {
+    img: 'assets/portraits/benkei.jpg',
     name: '武蔵坊弁慶',
     yomi: 'むさしぼうべんけい',
     emoji: '💪',
@@ -66,6 +73,7 @@ const CHARACTERS = {
     desc: '義経にずっとつき従った、力もちのお坊さん武者。京都の五条大橋で義経（牛若丸）と出会って家来になったという伝説が有名。最期まで義経を守り、立ったままなくなった「弁慶の立ち往生」の話でも知られる。',
   },
   'kiyomori': {
+    img: 'assets/portraits/kiyomori.jpg',
     name: '平清盛',
     yomi: 'たいらのきよもり',
     emoji: '👑',
@@ -75,6 +83,7 @@ const CHARACTERS = {
     desc: '平氏の棟梁。武士として初めて太政大臣（だいじょうだいじん）という最高の位につき、娘を天皇のきさきにして大きな力をにぎった。「平家にあらずんば人にあらず」と言われるほどの全盛期を築いたが、源氏との戦いの途中、1181年に熱病でなくなった。日宋貿易にも力を入れた。',
   },
   'munemori': {
+    img: 'assets/portraits/munemori.jpg',
     name: '平宗盛',
     yomi: 'たいらのむねもり',
     emoji: '🛶',
@@ -84,6 +93,7 @@ const CHARACTERS = {
     desc: '清盛の子で、清盛の死後に平氏のリーダーとなった。源氏に追われて都を捨て、西国へのがれたが、壇ノ浦の戦いで捕らえられた。',
   },
   'tomomori': {
+    img: 'assets/portraits/tomomori.jpg',
     name: '平知盛',
     yomi: 'たいらのとももり',
     emoji: '⚓',
@@ -93,6 +103,7 @@ const CHARACTERS = {
     desc: '清盛の子で、平氏いちばんの知将。壇ノ浦の戦いで負けをさとると、「見るべきほどのことは見つ（見るべきものはすべて見た）」と言い残し、いかりを体に巻いて海に沈んだと伝えられる。',
   },
   'antoku': {
+    img: 'assets/portraits/antoku.jpg',
     name: '安徳天皇',
     yomi: 'あんとくてんのう',
     emoji: '🌊',
@@ -102,6 +113,7 @@ const CHARACTERS = {
     desc: '清盛の孫で、わずか1歳ちょっとで天皇になった。壇ノ浦の戦いで平氏が敗れたとき、祖母の二位尼（にいのあま）にだかれて海に沈んだ。数え年8歳だった。「波の下にも都はございます」という言葉が『平家物語』に残されている。',
   },
   'goshirakawa': {
+    img: 'assets/portraits/goshirakawa.jpg',
     name: '後白河法皇',
     yomi: 'ごしらかわほうおう',
     emoji: '🎭',
@@ -111,6 +123,7 @@ const CHARACTERS = {
     desc: '天皇を退いたあとも長く政治の実権をにぎった上皇（法皇）。平氏と源氏の間をたくみに泳ぎ、頼朝から「日本一の大天狗（おおてんぐ）」と呼ばれた。今様（いまよう）という歌が大好きだった。',
   },
   'masako': {
+    img: 'assets/portraits/masako.jpg',
     name: '北条政子',
     yomi: 'ほうじょうまさこ',
     emoji: '🌸',

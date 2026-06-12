@@ -200,7 +200,7 @@ export class GenpeiMap {
   }
 
   // ===== 軍勢移動の矢印（アーチ状チューブ＋進む光点） =====
-  _makeMoveArc(move) {
+  _makeMoveArc(move, placeLabel) {
     const a = project(...move.from);
     const b = project(...move.to);
     const va = new THREE.Vector3(a.x, LAND_DEPTH + 0.3, a.z);
@@ -236,14 +236,14 @@ export class GenpeiMap {
     );
     g.add(orb);
 
-    // 移動ラベル
+    // 移動ラベル（placeLabel が重なりを避けて配置する）
     if (move.label) {
       const label = this._makeLabel(move.label, {
         bg: move.side === 'genji' ? 'rgba(245,245,240,0.92)' : 'rgba(212,52,42,0.92)',
         fg: move.side === 'genji' ? '#333' : '#fff',
         size: 38, scale: 0.45,
       });
-      label.position.copy(mid).add(new THREE.Vector3(0, 1.3, 0));
+      placeLabel(label, mid.clone().add(new THREE.Vector3(0, 1.3, 0)));
       g.add(label);
     }
 
@@ -279,14 +279,34 @@ export class GenpeiMap {
     const g = new THREE.Group();
     const p = project(...ev.loc);
 
-    // 戦闘マーカー
+    // ラベル同士が重ならないように、近接するものは上へずらして配置する
+    const placed = [];
+    const placeLabel = (sprite, basePos) => {
+      const pos = basePos.clone();
+      let bumped = true;
+      while (bumped) {
+        bumped = false;
+        for (const q of placed) {
+          const dh = Math.hypot(pos.x - q.x, pos.z - q.z);
+          if (dh < 9.5 && Math.abs(pos.y - q.y) < 2.1) {
+            pos.y = q.y + 2.2;
+            bumped = true;
+          }
+        }
+      }
+      sprite.position.copy(pos);
+      placed.push(pos);
+    };
+
+    // 戦闘マーカー（⚔️スプライトの位置も回避対象にする）
     const marker = this._makeBattleMarker();
     marker.position.set(p.x, LAND_DEPTH + 0.05, p.z);
     g.add(marker);
+    placed.push(new THREE.Vector3(p.x, LAND_DEPTH + 1.5, p.z));
 
     // 地名ラベル
     const label = this._makeLabel(`${ev.year}年 ${ev.title}`, { size: 46, scale: 0.55 });
-    label.position.set(p.x, LAND_DEPTH + 4.6, p.z);
+    placeLabel(label, new THREE.Vector3(p.x, LAND_DEPTH + 4.6, p.z));
     g.add(label);
 
     // 旗
@@ -313,7 +333,7 @@ export class GenpeiMap {
     }
 
     // 軍勢移動
-    (ev.moves || []).forEach(m => g.add(this._makeMoveArc(m)));
+    (ev.moves || []).forEach(m => g.add(this._makeMoveArc(m, placeLabel)));
 
     this.scene.add(g);
     this.eventGroup = g;
